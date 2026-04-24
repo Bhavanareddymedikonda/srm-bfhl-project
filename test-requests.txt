@@ -1,0 +1,75 @@
+# Test request files for easy API testing
+
+# Save these files and use them in test requests
+
+## test-simple.json
+{
+  "data": ["A->B", "B->C", "C->D"]
+}
+
+## test-multiple.json
+{
+  "data": ["A->B", "C->D", "E->F"]
+}
+
+## test-cycle.json
+{
+  "data": ["A->B", "B->C", "C->A"]
+}
+
+## test-invalid.json
+{
+  "data": ["A->B", "hello", "1->2", "AB->C", "B->C"]
+}
+
+## test-duplicate.json
+{
+  "data": ["A->B", "A->B", "B->C"]
+}
+
+## test-complex.json
+{
+  "data": [
+    "A->B",
+    "A->C",
+    "B->D",
+    "B->E",
+    "C->F",
+    "X->Y",
+    "X->Z",
+    "Y->W"
+  ]
+}
+
+## test-with-user-info.json
+{
+  "data": ["A->B", "B->C", "C->D"],
+  "user_id": "bhavana_24042026",
+  "email_id": "bhavana@srm.edu",
+  "college_roll_number": "RA2311026010046"
+}
+
+# Usage in PowerShell:
+
+# Method 1: Using curl
+curl -X POST http://localhost:5000/bfhl `
+  -H "Content-Type: application/json" `
+  -d (Get-Content test-simple.json -Raw)
+
+# Method 2: Using Invoke-RestMethod
+$body = Get-Content test-simple.json -Raw
+$response = Invoke-RestMethod -Uri "http://localhost:5000/bfhl" `
+  -Method POST `
+  -Headers @{"Content-Type"="application/json"} `
+  -Body $body
+
+# View response
+$response | ConvertTo-Json | Write-Host
+
+# Method 3: Using Invoke-WebRequest
+$response = Invoke-WebRequest -Uri "http://localhost:5000/bfhl" `
+  -Method POST `
+  -Headers @{"Content-Type"="application/json"} `
+  -Body (Get-Content test-simple.json -Raw)
+
+$response.Content | ConvertFrom-Json | ConvertTo-Json | Write-Host
